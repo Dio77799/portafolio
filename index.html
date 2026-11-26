@@ -675,7 +675,22 @@
         <div class="entry"><span class="when">i18n</span><b><a href="https://github.com/ImranR98/Obtainium" target="_blank" rel="noopener">Obtainium</a></b><p><a href="https://github.com/ImranR98/Obtainium/pull/3503" target="_blank" rel="noopener">#3503</a> 275 textos en español que seguían en inglés</p></div>
       </div>
       <div class="label">🔎 En revisión</div>
-      <div class="sunk"><p style="margin:4px 6px;">pytest, herdr, mitmproxy, pylint, llama_index, ckan y otros.</p></div>
+      <div class="sunk">
+        <div class="entry"><span class="when">Python</span><b><a href="https://github.com/pytest-dev/pytest/pull/15433" target="_blank" rel="noopener">pytest #15433</a></b><p>Nueva opción <code>empty</code> en <code>monkeypatch.setenv</code> y aviso cuando la variable existe pero está vacía.</p></div>
+        <div class="entry"><span class="when">Python</span><b><a href="https://github.com/pylint-dev/pylint/pull/11824" target="_blank" rel="noopener">pylint #11824</a></b><p>Falso positivo de <code>unused-import</code> con un submódulo usado a través de un alias.</p></div>
+        <div class="entry"><span class="when">Python</span><b><a href="https://github.com/mitmproxy/mitmproxy/pulls?q=is%3Apr+author%3ADio77799" target="_blank" rel="noopener">mitmproxy #8588, #8610, #8611</a></b><p>Pistas de <code>--set</code> para opciones retiradas, ejemplo de portfile y replay con fechas lejanas.</p></div>
+        <div class="entry"><span class="when">IA</span><b><a href="https://github.com/run-llama/llama_index/pull/24390" target="_blank" rel="noopener">llama_index #24390</a></b><p>ChatPromptHelper usa el tokenizer correcto al recortar mensajes.</p></div>
+        <div class="entry"><span class="when">Python</span><b><a href="https://github.com/ckan/ckan/pull/9650" target="_blank" rel="noopener">CKAN #9650</a></b><p>Solo se muestran las organizaciones y grupos destacados que se configuraron.</p></div>
+        <div class="entry"><span class="when">Rust</span><b><a href="https://github.com/herdrdev/herdr-core/pull/425" target="_blank" rel="noopener">herdr #425</a></b><p>Nombres de programas y carpetas de Windows en <code>ls</code> y en el selector.</p></div>
+        <div class="entry"><span class="when">Flutter</span><b><a href="https://github.com/flyerhq/flutter_chat_ui/pull/900" target="_blank" rel="noopener">flutter_chat_ui #900</a></b><p>La imagen se vuelve a dibujar cuando cambia su fuente o tamaño.</p></div>
+        <div class="entry"><span class="when">Python</span><b><a href="https://github.com/cubrid-lab/cubrid-mcp-server/pulls?q=is%3Apr+author%3ADio77799" target="_blank" rel="noopener">CUBRID MCP server #591, #592</a> · <a href="https://github.com/cubrid-lab/cubrid-cookbook-python/pull/590" target="_blank" rel="noopener">cookbook #590</a></b><p>Pruebas de versiones y esquemas de herramientas MCP; paginación que rechaza páginas menores a 1.</p></div>
+      </div>
+      <div class="label">👥 Proyectos de equipo</div>
+      <div class="sunk">
+        <div class="entry"><span class="when">WordPress</span><b>Sitio institucional (plugin y tema propios)</b><p>36 PRs fusionados: accesibilidad AA, SEO con JSON-LD, caché en CDN, seguridad de la REST, bloques del editor, guía de uso y redirecciones 301 por cambio de dominio.</p></div>
+        <div class="entry"><span class="when">Odoo 18</span><b><a href="https://github.com/otecglobal/otec-odoo-modulos" target="_blank" rel="noopener">otec-odoo-modulos</a></b><p>6 PRs fusionados: SLA por contrato en la mesa de ayuda, facturas de suscripciones, imagen igual a producción y pruebas.</p></div>
+        <div class="entry"><span class="when">Web</span><b><a href="https://github.com/tbholvnn/Lucas-Pet-Shop" target="_blank" rel="noopener">Lucas Pet Shop</a></b><p>5 PRs fusionados en un proyecto de clase, incluido el módulo de estilistas.</p></div>
+      </div>
       <div class="label">👀 Take a look</div>
       <div class="sunk">
         <div class="entry"><span class="when">Web</span><b><a href="https://github.com/Dio77799/sound-stickers" target="_blank" rel="noopener">sound-stickers</a></b><p>Crea un sticker listo para WhatsApp y el sonido corto que lo acompaña, en el navegador, sin subir nada. <a href="https://dio77799.github.io/sound-stickers/" target="_blank" rel="noopener">Probarlo</a></p></div>
@@ -855,10 +870,16 @@
   //  DATOS — edita aquí proyectos y certificaciones
   // ============================================================
   const PROYECTOS = [
+    { nombre:'sound-stickers', titulo:'sound-stickers — Stickers con sonido para WhatsApp', img:null, color:'#c7347a', sub:'Web · Open source · 2026', estado:'on', repo:'https://github.com/Dio77799/sound-stickers',
+      desc:'Crea un sticker listo para WhatsApp y el sonido corto que lo acompaña, todo en el navegador y sin subir nada. Se puede probar en dio77799.github.io/sound-stickers.',
+      tags:['JavaScript','HTML','CSS','Audio web','Sin servidor','MIT'] },
+    { nombre:'MP3', titulo:'MP3 — Reproductor de música web', img:null, color:'#1f6f78', sub:'Web · Open source', estado:'on', repo:'https://github.com/Dio77799/MP3',
+      desc:'Reproductor de música con play y pausa, barra de avance y cambio de pista, hecho con HTML, CSS y JavaScript sin librerías.',
+      tags:['JavaScript','HTML','CSS'] },
     { nombre:'resumidor-videos', titulo:'resumidor-videos — Apuntes con IA local', img:'sistemas/ia/resumidor-interfaz.png', sub:'IA aplicada · Open source · 2026', estado:'on', repo:'https://github.com/Dio77799/resumidor-videos',
       desc:'Convierte videos, audios o transcripciones en apuntes Markdown: resumen, puntos clave, notas por sección y preguntas de repaso. Corre 100 % local y gratis con Ollama + faster-whisper, o con una API key propia.',
       tags:['Python','Ollama','faster-whisper','LLMs locales','CLI','MIT'] },
-    { nombre:'Eva', titulo:'Eva — Asistente personal local', img:'sistemas/eva/eva-oficina.png', sub:'IA agéntica · 2026 · En desarrollo', estado:'lock',
+    { nombre:'Eva', titulo:'Eva — Asistente personal local', img:'sistemas/eva/eva-oficina.png', sub:'IA agéntica · Open source · 2026', estado:'on', repo:'https://github.com/Dio77799/eva-agente-local',
       desc:'Asistente personal que corre en mi equipo: chat con un LLM local que usa herramientas, panel web propio, un equipo de agentes (planner, developer, QA, reviewer) con revisión independiente, auditoría de seguridad y medición del consumo de energía. Todo local, enfocado en privacidad.',
       tags:['Python (solo stdlib)','Ollama','Tool calling','Agentes de IA','DDD-lite','Seguridad'] },
     { nombre:'ERP Azisto', titulo:'ERP Multi-tenant — Azisto', img:'sistemas/erp/erp-menu.png', sub:'Full-stack · 2026 · En desarrollo', estado:'lock',
