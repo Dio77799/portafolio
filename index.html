@@ -367,6 +367,22 @@
   body.terror .startmenu{ background:var(--chrome); }
   body.terror .startmenu li button, body.terror .startmenu li a{ color:var(--ink); }
   @media (prefers-reduced-motion: reduce){ body.terror .terror-fx::before, body.terror .terror-fx::after{ animation:none; } }
+
+  /* ===== Tema ATARDECER (propio: sol a franjas, montaña verde oscuro y nubes rosadas) ===== */
+  .sunset-scene{ display:none; position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  .desktop[data-bg="sunset"]{ background:#1b0d33; }
+  .desktop[data-bg="sunset"] .sky-layer, .desktop[data-bg="sunset"] .astro, .desktop[data-bg="sunset"] .ground,
+  .desktop[data-bg="sunset"] .bliss-hill, .desktop[data-bg="sunset"] .hills, .desktop[data-bg="sunset"] .flowers{ display:none !important; }
+  .desktop[data-bg="sunset"] .sunset-scene{ display:block; }
+  .sunset-scene .ss-nubes{ animation:ssDeriva 80s ease-in-out infinite alternate; }
+  .sunset-scene .ss-niebla{ animation:ssNiebla 30s ease-in-out infinite alternate; }
+  @keyframes ssDeriva{ from{ transform:translateX(-6px); } to{ transform:translateX(6px); } }
+  @keyframes ssNiebla{ from{ opacity:.2; } to{ opacity:.45; } }
+  @media (prefers-reduced-motion: reduce){ .sunset-scene .ss-nubes, .sunset-scene .ss-niebla{ animation:none; } }
+  .pv-sunset{ background:
+    radial-gradient(circle at 50% 62%, #ffd27a 0 12%, transparent 13%),
+    linear-gradient(170deg, transparent 58%, #143523 59%),
+    linear-gradient(180deg,#3b1560 0%,#c7347a 45%,#ff8a5b 65%,#ffc07a 80%); }
   .bg-opts{ display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:10px; }
   .bg-opt{ padding:0; cursor:pointer; text-align:left; font:inherit; color:inherit; overflow:hidden;
     background:var(--chrome); border:2px solid; border-color:var(--hi) var(--lo) var(--lo) var(--hi); }
@@ -444,6 +460,55 @@
 
 <div class="terror-fx" aria-hidden="true"></div>
 <div class="desktop" id="desktop" data-bg="bliss">
+  <svg class="sunset-scene" viewBox="0 0 160 90" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="ss-cielo" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#1b0d33"/><stop offset=".35" stop-color="#4b1763"/>
+        <stop offset=".62" stop-color="#c7347a"/><stop offset=".78" stop-color="#ff8a5b"/><stop offset="1" stop-color="#ffc07a"/>
+      </linearGradient>
+      <linearGradient id="ss-sol" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffe27a"/><stop offset=".6" stop-color="#ff8f6b"/><stop offset="1" stop-color="#ff3f8e"/>
+      </linearGradient>
+      <linearGradient id="ss-monte" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#1f4a30"/><stop offset=".5" stop-color="#143523"/><stop offset="1" stop-color="#0b2216"/>
+      </linearGradient>
+      <linearGradient id="ss-lejos" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#6b2f6e"/><stop offset="1" stop-color="#3d2550"/>
+      </linearGradient>
+      <radialGradient id="ss-halo"><stop offset="0" stop-color="#ffb3c4" stop-opacity=".5"/><stop offset="1" stop-color="#ffb3c4" stop-opacity="0"/></radialGradient>
+      <clipPath id="ss-franjas">
+        <rect x="50" y="20" width="60" height="31"/><rect x="50" y="52.5" width="60" height="2.2"/>
+        <rect x="50" y="56" width="60" height="1.8"/><rect x="50" y="59" width="60" height="1.4"/>
+        <rect x="50" y="61.6" width="60" height="1"/>
+      </clipPath>
+      <g id="ss-nube">
+        <ellipse cx="0" cy="0" rx="14" ry="2.6"/><ellipse cx="-5" cy="-1.8" rx="6" ry="2.4"/><ellipse cx="4" cy="-2.2" rx="7" ry="3"/>
+      </g>
+    </defs>
+    <rect width="160" height="90" fill="url(#ss-cielo)"/>
+    <g fill="#fff" opacity=".8">
+      <circle cx="18" cy="8" r=".25"/><circle cx="46" cy="5" r=".2"/><circle cx="118" cy="7" r=".25"/>
+      <circle cx="140" cy="14" r=".2"/><circle cx="92" cy="4" r=".18"/><circle cx="66" cy="12" r=".15"/>
+    </g>
+    <circle cx="80" cy="52" r="30" fill="url(#ss-halo)"/>
+    <circle cx="80" cy="50" r="16" fill="url(#ss-sol)" clip-path="url(#ss-franjas)"/>
+    <g class="ss-nubes">
+      <use href="#ss-nube" transform="translate(30 26) scale(1.2)" fill="#ff9fb8" opacity=".75"/>
+      <use href="#ss-nube" transform="translate(122 20)" fill="#ffb08f" opacity=".7"/>
+      <use href="#ss-nube" transform="translate(98 34) scale(.8)" fill="#ff8fb0" opacity=".6"/>
+      <use href="#ss-nube" transform="translate(56 38) scale(.7)" fill="#ffc6a6" opacity=".55"/>
+      <use href="#ss-nube" transform="translate(146 40) scale(.9)" fill="#ff9fb8" opacity=".5"/>
+    </g>
+    <!-- cordillera lejana -->
+    <path fill="url(#ss-lejos)" opacity=".9" d="M0 60 L14 52 L22 55 L34 47 L46 54 L58 50 L70 57 L96 57 L108 49 L120 53 L132 46 L146 53 L160 50 L160 70 L0 70 Z"/>
+    <!-- montaña principal, verde oscuro, con luz del atardecer en la cresta -->
+    <path fill="url(#ss-monte)" d="M0 90 L0 66 L18 58 L30 61 L46 44 L56 52 L64 48 L80 62 L96 60 L112 66 L128 56 L140 60 L160 54 L160 90 Z"/>
+    <path fill="none" stroke="#ff8a5b" stroke-opacity=".45" stroke-width=".35" d="M30 61 L46 44 L56 52 L64 48 M112 66 L128 56 L140 60 L160 54"/>
+    <!-- nube baja que cruza la montaña -->
+    <use class="ss-niebla" href="#ss-nube" transform="translate(52 58) scale(1.6 .9)" fill="#f2b8c6" opacity=".35"/>
+    <!-- loma de enfrente -->
+    <path fill="#0a1d12" d="M0 90 L0 76 C30 70 60 74 90 78 C115 81 140 74 160 72 L160 90 Z"/>
+  </svg>
   <div class="sky-layer bliss" aria-hidden="true"></div>
   <svg class="bliss-hill" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true">
     <defs>
@@ -511,6 +576,7 @@
   <nav class="icons" aria-label="Accesos del escritorio">
     <button class="dicon" data-id="perfil" data-open="perfil"><div class="ic">🙂</div><span>Mi perfil</span></button>
     <button class="dicon" data-id="proyectos" data-open="proyectos"><div class="ic">📁</div><span>Proyectos</span></button>
+    <button class="dicon" data-id="opensource" data-open="opensource"><div class="ic">🌍</div><span>Open source</span></button>
     <button class="dicon" data-id="labs" data-open="labs"><div class="ic">🧪</div><span>Laboratorios</span></button>
     <button class="dicon" data-id="juegos" data-open="juegos"><div class="ic">🎮</div><span>Juegos</span></button>
     <button class="dicon" data-id="certs" data-open="certs"><div class="ic">🏆</div><span>Certificados</span></button>
@@ -589,7 +655,36 @@
   </section>
 
   <!-- ============ HISTORIAL ============ -->
-  <section class="win" id="w-historial" data-x="180" data-y="50" data-w="480" data-h="480" hidden aria-label="Historial">
+  <section class="win" id="w-opensource" data-x="220" data-y="40" data-w="560" data-h="520" hidden aria-label="Open source">
+    <div class="titlebar"><span class="tico">🌍</span><h2>Open source — Contribuciones aceptadas</h2><button class="tbtn min" title="Minimizar">_</button><button class="tbtn close" title="Cerrar">✕</button></div>
+    <div class="wbody">
+      <p style="margin:0 0 6px; font-size:12.5px;">Arreglo bugs en herramientas de desarrollo y frameworks de agentes de IA. Cada PR explica cómo reproducir el problema y, si toca código, trae una prueba que falla sin el arreglo. <b>19 PRs fusionados en 12 proyectos.</b></p>
+      <div class="label">✅ Fusionados</div>
+      <div class="sunk">
+        <div class="entry"><span class="when">Python</span><b><a href="https://github.com/OWASP/Nettacker" target="_blank" rel="noopener">OWASP Nettacker</a></b><p><a href="https://github.com/OWASP/Nettacker/pull/1867" target="_blank" rel="noopener">#1867</a> el mensaje de la API key mostraba el puerto · <a href="https://github.com/OWASP/Nettacker/pull/1866" target="_blank" rel="noopener">#1866</a> 67 traducciones al español</p></div>
+        <div class="entry"><span class="when">Docs</span><b><a href="https://github.com/OWASP/CheatSheetSeries" target="_blank" rel="noopener">OWASP Cheat Sheet Series</a></b><p><a href="https://github.com/OWASP/CheatSheetSeries/pull/2950" target="_blank" rel="noopener">#2950</a> dos enlaces rotos en Mobile Application Security</p></div>
+        <div class="entry"><span class="when">IA</span><b><a href="https://github.com/UKGovernmentBEIS/inspect_ai" target="_blank" rel="noopener">Inspect AI</a></b><p><a href="https://github.com/UKGovernmentBEIS/inspect_ai/pull/6555" target="_blank" rel="noopener">#6555</a>, <a href="https://github.com/UKGovernmentBEIS/inspect_ai/pull/6649" target="_blank" rel="noopener">#6649</a> ejemplos que usaban un modelo Gemini retirado</p></div>
+        <div class="entry"><span class="when">Flutter</span><b><a href="https://github.com/flyerhq/flutter_chat_ui" target="_blank" rel="noopener">flutter_chat_ui</a></b><p><a href="https://github.com/flyerhq/flutter_chat_ui/pull/899" target="_blank" rel="noopener">#899</a> los enlaces con <code>_</code> en la ruta se cortaban</p></div>
+        <div class="entry"><span class="when">Python</span><b><a href="https://github.com/CrossGL/crosstl" target="_blank" rel="noopener">CrossTL</a></b><p><a href="https://github.com/CrossGL/crosstl/pull/4735" target="_blank" rel="noopener">#4735</a> los vectores de constant buffers salían como escalares en HIP</p></div>
+        <div class="entry"><span class="when">Python</span><b><a href="https://github.com/cschmertz/deptime" target="_blank" rel="noopener">deptime</a></b><p><a href="https://github.com/cschmertz/deptime/pull/49" target="_blank" rel="noopener">#49</a> pistas de migración para los nombres que quitó MCP SDK 2.0</p></div>
+        <div class="entry"><span class="when">Python</span><b><a href="https://github.com/RogueAlg0/taken" target="_blank" rel="noopener">taken</a></b><p><a href="https://github.com/RogueAlg0/taken/pull/578" target="_blank" rel="noopener">#578</a> <code>--jobs 0</code> falla antes de tocar la red · <a href="https://github.com/RogueAlg0/taken/pull/585" target="_blank" rel="noopener">#585</a> versión de <code>CITATION.cff</code> sincronizada</p></div>
+        <div class="entry"><span class="when">Python</span><b><a href="https://github.com/cubrid-lab/sqlalchemy-cubrid" target="_blank" rel="noopener">sqlalchemy-cubrid</a></b><p><a href="https://github.com/cubrid-lab/sqlalchemy-cubrid/pull/1387" target="_blank" rel="noopener">#1387</a>, <a href="https://github.com/cubrid-lab/sqlalchemy-cubrid/pull/1388" target="_blank" rel="noopener">#1388</a> ejemplos que dejaban conexiones abiertas · <a href="https://github.com/cubrid-lab/sqlalchemy-cubrid/pull/1406" target="_blank" rel="noopener">#1406</a>, <a href="https://github.com/cubrid-lab/sqlalchemy-cubrid/pull/1407" target="_blank" rel="noopener">#1407</a> los benchmarks ya no borran tablas ajenas</p></div>
+        <div class="entry"><span class="when">Python</span><b><a href="https://github.com/cubrid-lab/cubrid-cookbook-python" target="_blank" rel="noopener">CUBRID cookbook</a></b><p><a href="https://github.com/cubrid-lab/cubrid-cookbook-python/pull/591" target="_blank" rel="noopener">#591</a> la revisión de cobertura ya no falla con scripts fuera del repo</p></div>
+        <div class="entry"><span class="when">Dart</span><b><a href="https://github.com/krahets/hello-algo" target="_blank" rel="noopener">hello-algo</a></b><p><a href="https://github.com/krahets/hello-algo/pull/2026" target="_blank" rel="noopener">#2026</a> el hash map de direccionamiento abierto ya no se queda en un ciclo infinito</p></div>
+        <div class="entry"><span class="when">Python</span><b><a href="https://github.com/mloda-ai/mloda-registry" target="_blank" rel="noopener">mloda-registry</a></b><p><a href="https://github.com/mloda-ai/mloda-registry/pull/1618" target="_blank" rel="noopener">#1618</a> binning en pandas rechaza columnas complejas · <a href="https://github.com/mloda-ai/mloda-registry/pull/1619" target="_blank" rel="noopener">#1619</a> la revisión de docs detecta pruebas con el mismo nombre</p></div>
+        <div class="entry"><span class="when">i18n</span><b><a href="https://github.com/ImranR98/Obtainium" target="_blank" rel="noopener">Obtainium</a></b><p><a href="https://github.com/ImranR98/Obtainium/pull/3503" target="_blank" rel="noopener">#3503</a> 275 textos en español que seguían en inglés</p></div>
+      </div>
+      <div class="label">🔎 En revisión</div>
+      <div class="sunk"><p style="margin:4px 6px;">pytest, herdr, mitmproxy, pylint, llama_index, ckan y otros.</p></div>
+      <div class="label">🛠️ Hecho por mí</div>
+      <div class="sunk">
+        <div class="entry"><span class="when">Web</span><b><a href="https://github.com/Dio77799/sound-stickers" target="_blank" rel="noopener">sound-stickers</a></b><p>Crea un sticker listo para WhatsApp y el sonido corto que lo acompaña, en el navegador, sin subir nada. <a href="https://dio77799.github.io/sound-stickers/" target="_blank" rel="noopener">Probarlo</a></p></div>
+      </div>
+      <p style="margin:8px 0 0; font-size:12px;">Lista completa en <a href="https://github.com/Dio77799" target="_blank" rel="noopener">mi perfil de GitHub</a>.</p>
+    </div>
+  </section>
+
+  <section class="win" id="w-historial"data-x="180" data-y="50" data-w="480" data-h="480" hidden aria-label="Historial">
     <div class="titlebar"><span class="tico">📜</span><h2>Historial — Formación y experiencia</h2><button class="tbtn min" title="Minimizar">_</button><button class="tbtn close" title="Cerrar">✕</button></div>
     <div class="wbody">
       <div class="label">🎓 Formación</div>
@@ -694,6 +789,10 @@
         <button class="bg-opt" data-set="bliss-dyn"><span class="prev pv-bliss-dyn"></span><b>Dinámico</b><small>Ciclo día/noche (1 min)</small></button>
         <button class="bg-opt" data-set="bliss-night"><span class="prev pv-bliss-night"></span><b>Nocturno</b><small>Cielo de noche fijo</small></button>
       </div>
+      <div class="label">🌇 Atardecer</div>
+      <div class="bg-opts">
+        <button class="bg-opt" data-set="sunset"><span class="prev pv-sunset"></span><b>Atardecer</b><small>Sol a franjas, montaña y nubes</small></button>
+      </div>
       <div class="label">🩸 Terror</div>
       <div class="bg-opts">
         <button class="bg-opt" data-set="terror"><span class="prev pv-terror"></span><b>Pesadilla</b><small>Sepia, grano y luz roja</small></button>
@@ -719,6 +818,7 @@
   <ul>
     <li><button data-open="perfil"><span class="em">🙂</span>Mi perfil</button></li>
     <li><button data-open="proyectos"><span class="em">📁</span>Proyectos</button></li>
+    <li><button data-open="opensource"><span class="em">🌍</span>Open source</button></li>
     <li><button data-open="certs"><span class="em">🏆</span>Certificados</button></li>
     <li><button data-open="historial"><span class="em">📜</span>Historial</button></li>
     <li><button data-open="skills"><span class="em">🛠️</span>Habilidades</button></li>
@@ -947,7 +1047,7 @@
   // ============================================================
   //  PERSONALIZACIÓN DE FONDO (guardado en localStorage)
   // ============================================================
-  const FONDOS = ['bliss','bliss-dyn','bliss-night','dyn','day','night','terror'];
+  const FONDOS = ['bliss','bliss-dyn','bliss-night','dyn','day','night','terror','sunset'];
   const desktopEl = document.getElementById('desktop');
   const winPers = document.getElementById('w-personalizar');
   function aplicarFondo(id){
