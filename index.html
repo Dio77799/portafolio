@@ -61,7 +61,7 @@
   /* Tinte nocturno que oscurece todo el escritorio */
   .night-tint{ background:#0a1430; opacity:0; }
 
-  /* ===== Fondo estilo Windows (Bliss), recreado con CSS — PREDETERMINADO ===== */
+  /* ===== Fondo estilo Windows (Bliss), recreado con CSS ===== */
   .bliss{ display:none;
     background:linear-gradient(180deg,#2a6fd6 0%,#3f8ae0 28%,#74b4ec 52%,#b7ddf6 70%,#e4f2fb 80%);
   }
@@ -85,7 +85,7 @@
   #desktop[data-bg="bliss"] .ground, #desktop[data-bg="bliss-dyn"] .ground, #desktop[data-bg="bliss-night"] .ground{ display:none; }
   #desktop[data-bg="bliss"] .astro, #desktop[data-bg="bliss-dyn"] .astro, #desktop[data-bg="bliss-night"] .astro{ display:none; }
 
-  /* Windows diurno (predeterminado) */
+  /* Windows diurno */
   #desktop[data-bg="bliss"] .bliss-clouds{ display:block; }
   #desktop[data-bg="bliss"] .astro, #desktop[data-bg="bliss"] .stars, #desktop[data-bg="bliss"] .night-tint{ display:none; }
 
@@ -459,7 +459,7 @@
 <body>
 
 <div class="terror-fx" aria-hidden="true"></div>
-<div class="desktop" id="desktop" data-bg="bliss">
+<div class="desktop" id="desktop" data-bg="sunset">
   <svg class="sunset-scene" viewBox="0 0 160 90" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <defs>
       <linearGradient id="ss-cielo" x1="0" y1="0" x2="0" y2="1">
@@ -791,13 +791,13 @@
       <p style="margin:0 0 6px; font-size:12.5px;">Elige el fondo del escritorio. Tu elección se guarda en este navegador.</p>
       <div class="label">🪟 Windows</div>
       <div class="bg-opts" id="bg-opts">
-        <button class="bg-opt" data-set="bliss"><span class="prev pv-bliss"></span><b>Diurno</b><small>Clásico (predeterminado)</small></button>
+        <button class="bg-opt" data-set="bliss"><span class="prev pv-bliss"></span><b>Diurno</b><small>Clásico de Windows</small></button>
         <button class="bg-opt" data-set="bliss-dyn"><span class="prev pv-bliss-dyn"></span><b>Dinámico</b><small>Ciclo día/noche (1 min)</small></button>
         <button class="bg-opt" data-set="bliss-night"><span class="prev pv-bliss-night"></span><b>Nocturno</b><small>Cielo de noche fijo</small></button>
       </div>
       <div class="label">🌇 Atardecer</div>
       <div class="bg-opts">
-        <button class="bg-opt" data-set="sunset"><span class="prev pv-sunset"></span><b>Atardecer</b><small>Sol a franjas, montaña y nubes</small></button>
+        <button class="bg-opt" data-set="sunset"><span class="prev pv-sunset"></span><b>Atardecer</b><small>Sol, montaña y nubes (predeterminado)</small></button>
       </div>
       <div class="label">🩸 Terror</div>
       <div class="bg-opts">
@@ -1057,7 +1057,7 @@
   const desktopEl = document.getElementById('desktop');
   const winPers = document.getElementById('w-personalizar');
   function aplicarFondo(id){
-    if (!FONDOS.includes(id)) id = 'bliss';
+    if (!FONDOS.includes(id)) id = 'sunset';
     desktopEl.dataset.bg = id;
     document.body.classList.toggle('terror', id === 'terror');
     winPers.querySelectorAll('.bg-opt').forEach(b => b.classList.toggle('sel', b.dataset.set === id));
@@ -1066,8 +1066,8 @@
   winPers.addEventListener('click', (e) => {
     const b = e.target.closest('[data-set]'); if (b) aplicarFondo(b.dataset.set);
   });
-  let fondoGuardado = 'bliss';
-  try { fondoGuardado = localStorage.getItem('fondo') || 'bliss'; } catch (e) {}
+  let fondoGuardado = 'sunset';
+  try { fondoGuardado = localStorage.getItem('fondo') || 'sunset'; } catch (e) {}
   aplicarFondo(fondoGuardado);
 
   // ============================================================
